@@ -1,0 +1,46 @@
+CREATE DATABASE pmb_db;
+USE pmb_db;
+
+-- Tabel Pengguna
+CREATE TABLE pengguna (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    level ENUM('admin','petugas') DEFAULT 'petugas',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabel Kecamatan
+CREATE TABLE kecamatan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_kecamatan VARCHAR(100) NOT NULL
+);
+
+-- Tabel Pasien
+CREATE TABLE pasien (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    no_rm VARCHAR(20) NOT NULL UNIQUE,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    tempat_lahir VARCHAR(50) NOT NULL,
+    tgl_lahir DATE NOT NULL,
+    jenis_kelamin ENUM('Laki-laki','Perempuan') NOT NULL,
+    alamat TEXT NOT NULL,
+    id_kecamatan INT NOT NULL,
+    no_hp VARCHAR(15),
+    jenis_periksa ENUM('Umum','Anak','ANC','Imunisasi') NOT NULL,
+    keluhan TEXT,
+    diagnosa TEXT,
+    tgl_daftar DATE NOT NULL,
+    FOREIGN KEY (id_kecamatan) REFERENCES kecamatan(id)
+);
+
+-- Data Awal Admin & Kecamatan
+INSERT INTO pengguna (username,password,nama_lengkap,level) 
+VALUES ('admin',MD5('admin123'),'Administrator PMB','admin');
+
+INSERT INTO kecamatan (nama_kecamatan) VALUES 
+('Semarang Tengah'),('Semarang Utara'),('Semarang Selatan'),
+('Semarang Timur'),('Semarang Barat'),('Candisari'),('Gajahmungkur'),
+('Gayamsari'),('Genuk'),('Gunungpati'),('Mijen'),('Ngaliyan'),
+('Pedurungan'),('Tembalang'),('Tugu');

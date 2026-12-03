@@ -1,0 +1,218 @@
+/* === STYLE UTAMA APLIKASI PMB — DIOPTIMALKAN UNTUK SEMUA LAYAR === */
+
+/* Pengaturan Dasar — Penting agar lebar terhitung benar */
+* {
+    margin: 2;
+    padding: 2;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden; /* ✅ Cegah layar bergeser ke samping */
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #f8f9fa;
+    font-size: 0.85rem;
+    margin: 2;
+    padding: 2;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    width: 100%;
+}
+
+/* Container Utama */
+.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 3 !important;
+    padding: 18px 15px !important; /* ✅ Beri ruang tepi agar tidak menempel di layar */
+}
+
+/* Kartu */
+.card {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: none;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 15px;
+}
+
+.card-header {
+    font-weight: 600;
+    border-radius: 8px 8px 0 0 !important;
+    padding: 12px 15px !important;
+}
+
+.card-body {
+    padding: 15px !important;
+}
+
+/* Tombol */
+.btn {
+    border-radius: 5px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+/* TABEL UTAMA — DIOPTIMALKAN UNTUK LAYAR KECIL */
+.table {
+    margin-bottom: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto;
+}
+
+.table thead th {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    padding: 8px;
+}
+
+.table-sm td, .table-sm th {
+    padding: 0.5rem;
+}
+
+/* Kolom Aksi Tengah */
+.col-aksi {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Form Pencarian & Input */
+.form-control, .form-select {
+    border-radius: 5px;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.form-select-sm {
+    font-size: 0.85rem;
+}
+
+/* Kolom Terakhir — Tetap Stabil */
+th:last-child, td:last-child {
+    min-width: 110px;
+    width: 110px;
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+/* =====================================================
+   ✅ RESPONSIF — KHUSUS TABLET
+   ===================================================== */
+@media (max-width: 991px) {
+    .container {
+        padding: 10px 12px !important;
+    }
+
+    .card-header {
+        padding: 10px 12px !important;
+        font-size: 0.95rem;
+    }
+
+    .card-body {
+        padding: 12px !important;
+    }
+
+    .table thead th {
+        font-size: 0.85rem;
+        padding: 8px 6px;
+    }
+
+    .table tbody td {
+        padding: 7px 5px;
+        font-size: 0.85rem;
+    }
+
+    th:last-child, td:last-child {
+        min-width: 100px;
+        width: 100px;
+    }
+
+    .form-control, .form-select {
+        padding: 8px 10px !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+/* =====================================================
+   ✅ RESPONSIF — KHUSUS HP / HANDPHONE
+   ===================================================== */
+@media (max-width: 767px) {
+    html, body {
+        font-size: 0.8rem;
+        overflow-x: hidden;
+    }
+
+    .container {
+        padding: 8px 10px !important;
+    }
+
+    .card {
+        border-radius: 6px;
+    }
+
+    .card-header {
+        padding: 10px !important;
+        font-size: 0.9rem;
+    }
+
+    .card-body {
+        padding: 10px !important;
+    }
+
+    /* ✅ TABEL DI HP — BISA DI-GESER KE SAMPING TANPA RUSAK */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table thead th {
+        font-size: 0.75rem;
+        padding: 7px 4px;
+    }
+
+    .table tbody td {
+        padding: 6px 4px;
+        font-size: 0.75rem;
+    }
+
+    th:last-child, td:last-child {
+        min-width: 85px;
+        width: 85px;
+    }
+
+    .btn-sm {
+        padding: 0.2rem 0.35rem;
+        font-size: 0.75rem;
+    }
+
+    .form-control, .form-select {
+        padding: 8px !important;
+        font-size: 0.85rem !important;
+        min-height: 40px;
+    }
+}

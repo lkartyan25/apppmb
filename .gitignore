@@ -1,0 +1,8 @@
+config.php
+koneksi.php
+.env
+vendor/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
